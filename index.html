@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK GYM</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0f0f0f;
+  color:white;
+}
+
+/* HEADER */
+header{
+  background:black;
+  padding:15px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  animation: slideDown 1s ease;
+}
+
+header h1{
+  color:red;
+  margin:0;
+  letter-spacing:2px;
+}
+
+nav a{
+  color:white;
+  margin:10px;
+  text-decoration:none;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:60px 20px;
+  background:linear-gradient(45deg,red,black);
+  animation: fadeIn 2s ease;
+}
+
+button{
+  padding:10px 20px;
+  background:white;
+  border:none;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+/* SECTIONS */
+section{
+  padding:40px 20px;
+  text-align:center;
+}
+
+/* CARDS */
+.card{
+  background:#1e1e1e;
+  padding:15px;
+  margin:10px;
+  border-radius:10px;
+  display:inline-block;
+  width:250px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 10px red;
+}
+
+/* IMAGES */
+img{
+  width:250px;
+  height:160px;
+  border-radius:10px;
+  margin:10px;
+  transition:0.5s;
+}
+
+img:hover{
+  transform:scale(1.1);
+}
+
+/* BMI BOX */
+.bmi-box{
+  background:#222;
+  padding:20px;
+  width:300px;
+  margin:auto;
+  border-radius:10px;
+}
+
+/* FOOTER */
+footer{
+  background:black;
+  padding:20px;
+  text-align:center;
+  color:gray;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes slideDown{
+  from{transform:translateY(-100px);}
+  to{transform:translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>SK GYM</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">SK GYM</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h2>Welcome to SK GYM</h2>
+  <p>Build your dream body at SK GYM</p>
+  <button>Join SK GYM - ₹1000/Month</button>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <h2>About SK GYM</h2>
+  <p>
+    SK GYM is the best fitness center in Mandi Dabwali.
+    SK GYM provides professional training and modern equipment.
+  </p>
+</section>
+
+<!-- BENEFITS -->
+<section>
+  <h2>Why Join SK GYM?</h2>
+
+  <div class="card">💪 Modern Equipment</div>
+  <div class="card">🔥 Fat Loss Program</div>
+  <div class="card">🥗 Diet Guidance</div>
+  <div class="card">🏋️ Strong Muscle Training</div>
+</section>
+
+<!-- TRAINERS -->
+<section>
+  <h2>SK GYM Trainers</h2>
+
+  <div class="card">
+    <h3>Personal Trainer</h3>
+    <p>1-on-1 training for fast results</p>
+  </div>
+
+  <div class="card">
+    <h3>AC Gym Trainer</h3>
+    <p>Comfort training in AC environment</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <h2>SK GYM Gallery</h2>
+
+  <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48">
+  <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438">
+  <img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1">
+</section>
+
+<!-- REVIEWS -->
+<section>
+  <h2>Customer Reviews</h2>
+
+  <div class="card">⭐ SK GYM is amazing! Best results in 2 months.</div>
+  <div class="card">⭐ Trainers at SK GYM are very professional.</div>
+  <div class="card">⭐ Best gym in Mandi Dabwali - SK GYM</div>
+</section>
+
+<!-- BMI CALCULATOR -->
+<section>
+  <h2>BMI Calculator (SK GYM)</h2>
+
+  <div class="bmi-box">
+    <input id="w" placeholder="Weight (kg)" type="number"><br><br>
+    <input id="h" placeholder="Height (cm)" type="number"><br><br>
+    <button onclick="calcBMI()">Calculate</button>
+
+    <h3 id="result"></h3>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <h2>Contact SK GYM</h2>
+  <p>📞 9876543210</p>
+  <p>📍 Mandi Dabwali, Haryana</p>
+  <p>💰 Membership: ₹1000 / Month</p>
+</section>
+
+<footer>
+  <p>© 2026 SK GYM | All Rights Reserved</p>
+</footer>
+
+<script>
+function calcBMI(){
+  let w = document.getElementById("w").value;
+  let h = document.getElementById("h").value / 100;
+
+  let bmi = w / (h*h);
+  let result = "";
+
+  if(bmi < 18.5){
+    result = "Low BMI (Underweight)";
+  } else if(bmi >= 18.5 && bmi < 25){
+    result = "Normal BMI";
+  } else {
+    result = "High BMI (Overweight)";
+  }
+
+  document.getElementById("result").innerHTML =
+    "Your BMI: " + bmi.toFixed(2) + " - " + result;
+}
+</script>
+
+</body>
+</html>
